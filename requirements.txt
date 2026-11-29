@@ -1,0 +1,21 @@
+# dane
+numpy
+pandas
+huggingface_hub
+pillow
+
+# wykresy i EDA
+matplotlib
+seaborn
+
+# cechy obrazu i modele klasyczne
+scikit-image
+scikit-learn
+statsmodels
+
+# notebooki w VS Code
+ipykernel
+ipywidgets
+
+# strona z dokumentacją
+zensical

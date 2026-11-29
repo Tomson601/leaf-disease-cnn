@@ -1,174 +1,46 @@
----
-icon: lucide/rocket
----
+# Wykrywanie chorób roślin na podstawie zdjęć liści
 
-# Get started
+**Porównanie klasycznych modeli uczenia nadzorowanego, sieci CNN i grupowania bez etykiet**
 
-For full documentation visit [zensical.org](https://zensical.org/docs/).
+## Cel projektu
 
-## Commands
+Choroby liści obniżają plony, a wczesne rozpoznanie pozwala szybciej zareagować.
+Sprawdzamy, czy chorobę rośliny da się skutecznie rozpoznać ze zwykłego zdjęcia.
 
-* [`zensical new`][new] - Create a new project
-* [`zensical serve`][serve] - Start local web server
-* [`zensical build`][build] - Build your site
+Ze zdjęć budujemy tabelę cech o konkretnym znaczeniu: kolor, plamy, tekstura i kształt liścia.
+Na niej trenujemy klasyczne modele uczenia nadzorowanego. Wyniki porównujemy z siecią CNN,
+uczoną bezpośrednio na zdjęciach, oraz z grupowaniem bez etykiet, które sprawdza,
+czy zdjęcia same układają się w grupy zgodne z predefiniowanym klasami.
 
-  [new]: https://zensical.org/docs/usage/new/
-  [serve]: https://zensical.org/docs/usage/preview/
-  [build]: https://zensical.org/docs/usage/build/
+## Dane
 
-## Examples
+Zbiór **PlantVillage**: 54 305 zdjęć liści, 38 klas, 14 gatunków roślin,
+26 klas chorób i 12 klas zdrowych liści. Szczegóły w rozdziale [Dane](dane.md).
 
-### Admonitions
+## Metody
 
-> Go to [documentation](https://zensical.org/docs/authoring/admonitions/)
+| Metoda | Zadanie | Rozdział |
+| --- | --- | --- |
+| Regresja logistyczna | zdrowy czy chory liść | [Regresja logistyczna](modele/regresja-logistyczna.md) |
+| Random Forest, SVM, kNN | 38 klas (gatunek + choroba) | [Random Forest, SVM, kNN](modele/klasyczne.md) |
+| Sieć CNN (transfer learning) | 38 klas, model porównawczy | [CNN](modele/cnn.md) |
+| K-means, grupowanie hierarchiczne | grupy bez etykiet | [Grupowanie bez etykiet](grupowanie.md) |
 
-!!! note
+## Przebieg projektu
 
-    This is a **note** admonition. Use it to provide helpful information.
+1. [Dane](dane.md): źródło, struktura zbioru, pierwsze obserwacje
+2. [Ekstrakcja cech](cechy.md): zamiana zdjęć na tabelę liczb
+3. [Analiza eksploracyjna](eda.md): statystyki, rozkłady, korelacje, wartości odstające
+4. [Przygotowanie danych](przygotowanie.md): braki, standaryzacja, podział train/test
+5. Modele: [regresja logistyczna](modele/regresja-logistyczna.md), [RF, SVM, kNN](modele/klasyczne.md), [CNN](modele/cnn.md)
+6. [Grupowanie bez etykiet](grupowanie.md)
+7. [Wyniki](wyniki.md): porównanie wszystkich modeli
+8. [Interpretacja](interpretacja.md): które cechy liścia zdradzają chorobę
+9. [Wnioski](wnioski.md): przydatność w praktyce i ograniczenia
 
-!!! warning
+## Autorzy
 
-    This is a **warning** admonition. Be careful!
+- [Tomasz Jarko](https://github.com/Tomson601)
+- [Dawid Kowalewski](https://github.com/Bichlep)
 
-### Details
-
-> Go to [documentation](https://zensical.org/docs/authoring/admonitions/#collapsible-blocks)
-
-??? info "Click to expand for more info"
-
-    This content is hidden until you click to expand it.
-    Great for FAQs or long explanations.
-
-## Code Blocks
-
-> Go to [documentation](https://zensical.org/docs/authoring/code-blocks/)
-
-``` python hl_lines="2" title="Code blocks"
-def greet(name):
-    print(f"Hello, {name}!")  # (1)!
-
-
-greet("Python")
-```
-
-1.  > Go to [documentation](https://zensical.org/docs/authoring/code-blocks/#code-annotations)
-
-    Code annotations allow to attach notes to lines of code.
-
-Code can also be highlighted inline: `#!python print("Hello, Python!")`.
-
-## Content tabs
-
-> Go to [documentation](https://zensical.org/docs/authoring/content-tabs/)
-
-=== "Python"
-
-    ``` python
-    print("Hello from Python!")
-    ```
-
-=== "Rust"
-
-    ``` rs
-    println!("Hello from Rust!");
-    ```
-
-## Diagrams
-
-> Go to [documentation](https://zensical.org/docs/authoring/diagrams/)
-
-``` mermaid
-graph LR
-  A[Start] --> B{Error?};
-  B -->|Yes| C[Hmm...];
-  C --> D[Debug];
-  D --> B;
-  B ---->|No| E[Yay!];
-```
-
-## Footnotes
-
-> Go to [documentation](https://zensical.org/docs/authoring/footnotes/)
-
-Here's a sentence with a footnote.[^1]
-
-Hover it, to see a tooltip.
-
-[^1]: This is the footnote.
-
-
-## Formatting
-
-> Go to [documentation](https://zensical.org/docs/authoring/formatting/)
-
-- ==This was marked (highlight)==
-- ^^This was inserted (underline)^^
-- ~~This was deleted (strikethrough)~~
-- H~2~O
-- A^T^A
-- ++ctrl+alt+del++
-
-## Icons, Emojis
-
-> Go to [documentation](https://zensical.org/docs/authoring/icons-emojis/)
-
-* :sparkles: `:sparkles:`
-* :rocket: `:rocket:`
-* :tada: `:tada:`
-* :memo: `:memo:`
-* :eyes: `:eyes:`
-
-## Maths
-
-> Go to [documentation](https://zensical.org/docs/authoring/math/)
-
-$$
-\cos x=\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k)!}x^{2k}
-$$
-
-!!! warning "Needs configuration"
-    Note that MathJax is included via a `script` tag on this page and is not
-    configured in the generated default configuration to avoid including it
-    in a pages that do not need it. See the documentation for details on how
-    to configure it on all your pages if they are more Maths-heavy than these
-    simple starter pages.
-
-<script id="MathJax-script" src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [["\\(", "\\)"]],
-      displayMath: [["\\[", "\\]"]],
-      processEscapes: true,
-      processEnvironments: true
-    },
-    options: {
-      ignoreHtmlClass: ".*|",
-      processHtmlClass: "arithmatex"
-    }
-  };
-
-  document$.subscribe(() => {
-    MathJax.startup.output.clearCache()
-    MathJax.typesetClear()
-    MathJax.texReset()
-    MathJax.typesetPromise()
-  })
-</script>
-
-## Task Lists
-
-> Go to [documentation](https://zensical.org/docs/authoring/lists/#using-task-lists)
-
-* [x] Install Zensical
-* [x] Configure `zensical.toml`
-* [x] Write amazing documentation
-* [ ] Deploy anywhere
-
-## Tooltips
-
-> Go to [documentation](https://zensical.org/docs/authoring/tooltips/)
-
-[Hover me][example]
-
-  [example]: https://example.com "I'm a tooltip!"
+Kod źródłowy: [github.com/Tomson601/plant-disease-classification](https://github.com/Tomson601/plant-disease-classification)

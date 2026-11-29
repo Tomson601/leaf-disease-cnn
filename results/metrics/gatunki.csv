@@ -1,0 +1,15 @@
+gatunek,zdjecia,klasy,choroby,ma_zdrowe,udzial_chorych
+Tomato,18160,10,9,True,0.912
+Orange,5507,1,1,False,1.0
+Soybean,5090,1,0,True,0.0
+Grape,4062,4,3,True,0.896
+Corn_(maize),3852,4,3,True,0.698
+Apple,3171,4,3,True,0.481
+Peach,2657,2,1,True,0.865
+"Pepper,_bell",2475,2,1,True,0.403
+Potato,2152,3,2,True,0.929
+Cherry_(including_sour),1906,2,1,True,0.552
+Squash,1835,1,1,False,1.0
+Strawberry,1565,2,1,True,0.709
+Blueberry,1502,1,0,True,0.0
+Raspberry,371,1,0,True,0.0
