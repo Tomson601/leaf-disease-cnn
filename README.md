@@ -1,16 +1,22 @@
-# leaf-disease-cnn  
+# plant-disease-classification 
 ## Tytuł projektu:  
-"Rozpoznawanie chorób roślin na podstawie zdjęć liści: porównanie klasyfikacji z wykorzystaniem sieci CNN i grupowania bez etykiet."  
+**"Wykrywanie chorób roślin na podstawie zdjęć liści: porównanie klasycznych modeli uczenia nadzorowanego, sieci CNN i grupowania bez etykiet"**  
 
 ## Cel projektu:  
-Porównać dwie metody analizy tych samych zdjęć liści.  
-Pierwsza to klasyfikacja z etykietami: sieć CNN uczy się rozpoznawać gatunek rośliny i chorobę.  
-Druga to grupowanie po usunięciu etykiet: sprawdzamy, czy zdjęcia same układają się w grupy zgodne z prawdziwymi klasami.  
-Najlepszy klasyfikator zastosujemy w prostym interfejsie przeglądarkowym.  
+Ze zdjęć liści budujemy tabelę cech o konkretnym znaczeniu (kolor, plamy, tekstura, kształt)
+i na niej trenujemy klasyczne modele uczenia nadzorowanego, które rozpoznają chorobę rośliny.
+Wyniki porównujemy z siecią CNN uczoną bezpośrednio na zdjęciach oraz z grupowaniem
+bez etykiet, które sprawdza, czy zdjęcia same układają się w grupy zgodne z prawdziwymi klasami.  
+
+## Metody  
+- **Regresja**
+- **Random Forest, SVM, kNN**
+- **CNN**
+- **Grupowanie**
 
 ## Dane:  
 Projekt korzysta ze zbioru **PlantVillage**:  
-54 306 zdjęć liści  
+-> 54 306 zdjęć liści  
 -> 14 gatunków roślin  
 -> 26 chorób  
 
@@ -33,7 +39,7 @@ Projekt korzysta ze zbioru **PlantVillage**:
 ```
 
 ## Jak uruchomić aplikację?  
-
+TODO
 
 ## Autorzy:
 [Tomasz Jarko](https://github.com/Tomson601)  
