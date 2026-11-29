@@ -30,7 +30,7 @@ Projekt korzysta ze zbioru **PlantVillage**:
 ```
 ├── app/            # interfejs aplikacji webowej
 ├── data/           # raw/ – pobrane, processed/ – przygotowane
-├── docs/           # raport i prezentacja
+├── docs/           # pliki do strony GitHub Pages
 ├── models/         # zapisane i wytrenowane modele
 ├── notebooks/      # eksperymenty i rozwój modeli
 ├── results/        # wyniki: figures/ – wykresy, metrics/ – tabele
