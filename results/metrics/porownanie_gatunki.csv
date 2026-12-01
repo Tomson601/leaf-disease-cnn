@@ -1,0 +1,15 @@
+gatunek,zdjecia,udzial_chorych,accuracy
+Squash,378,1.0,0.344
+Blueberry,324,0.0,0.525
+Apple,611,0.532,0.823
+Cherry_(including_sour),342,0.64,0.839
+Tomato,3638,0.909,0.839
+Raspberry,162,0.0,0.864
+"Pepper,_bell",449,0.37,0.927
+Potato,408,0.922,0.931
+Peach,612,0.884,0.938
+Orange,980,1.0,0.95
+Strawberry,280,0.714,0.964
+Soybean,972,0.0,0.969
+Grape,756,0.868,0.971
+Corn_(maize),794,0.685,0.975

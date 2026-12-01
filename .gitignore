@@ -12,3 +12,6 @@ models/
 
 # Pliki systemowe Windows
 Thumbs.db
+
+# Strona budowana przez zensical (GitHub Actions buduje ją sama)
+site/

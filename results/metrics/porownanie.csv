@@ -1,0 +1,4 @@
+,accuracy,precision,recall,F1,recall_zdrowych,AUC
+regresja logistyczna,0.869,0.949,0.864,0.904,0.883,0.945
+k-means,0.719,0.719,1.0,0.836,0.0,
+zawsze 'chory',0.719,0.719,1.0,0.836,0.0,

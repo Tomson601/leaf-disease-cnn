@@ -1,46 +1,51 @@
-# plant-disease-classification 
-## Tytuł projektu:  
-**"Wykrywanie chorób roślin na podstawie zdjęć liści: porównanie klasycznych modeli uczenia nadzorowanego, sieci CNN i grupowania bez etykiet"**  
+# plant-disease-classification
 
-## Cel projektu:  
-Ze zdjęć liści budujemy tabelę cech o konkretnym znaczeniu (kolor, plamy, tekstura, kształt)
-i na niej trenujemy klasyczne modele uczenia nadzorowanego, które rozpoznają chorobę rośliny.
-Wyniki porównujemy z siecią CNN uczoną bezpośrednio na zdjęciach oraz z grupowaniem
-bez etykiet, które sprawdza, czy zdjęcia same układają się w grupy zgodne z prawdziwymi klasami.  
+Projekt na zaliczenie (UPP, Informatyka i Inżynieria Danych).
 
-## Metody  
-- **Regresja**
-- **Random Forest, SVM, kNN**
-- **CNN**
-- **Grupowanie**
+**Temat:** Wykrywanie chorób roślin na podstawie zdjęć liści: regresja logistyczna i grupowanie bez etykiet.
 
-## Dane:  
-Projekt korzysta ze zbioru **PlantVillage**:  
--> 54 306 zdjęć liści  
--> 14 gatunków roślin  
--> 26 chorób  
+Strona z opisem projektu: https://tomson601.github.io/plant-disease-classification/
 
-**Źródło danych:**  
-[mohanty/PlantVillage na Hugging Face](https://huggingface.co/datasets/mohanty/PlantVillage)  
--> wersja `color`  
--> gotowy podział na train/test 80/20  
--> licencja CC0 1.0  
+## O co chodzi
 
-## Struktura repozytorium:  
+Ze zdjęć liści liczymy 14 cech (kolor, przebarwienia, tekstura) i sprawdzamy, czy da się z nich rozpoznać,
+czy liść jest zdrowy, czy chory. Porównujemy dwa podejścia:
+
+- **regresja logistyczna** – uczy się na etykietach zdrowy/chory,
+- **k-means** – dostaje te same cechy, ale bez etykiet; sprawdzamy, czy sam podzieli liście na zdrowe i chore.
+
+## Dane
+
+[PlantVillage](https://huggingface.co/datasets/mohanty/PlantVillage) (licencja CC0): 54 305 zdjęć liści,
+14 gatunków, 38 klas. Korzystamy z podziału train/test przygotowanego przez autorów zbioru (80/20).
+
+## Notebooki
+
+| Notebook | Co robi |
+| --- | --- |
+| `01_eksploracja_danych` | pobranie danych, tabela zdjęć, pierwsze wykresy |
+| `02_ekstrakcja_cech` | maska liścia i 14 cech dla każdego zdjęcia |
+| `02b_kontrola_cech` | podejrzane wartości, nieudane maski, IQR |
+| `03_eda` | analiza eksploracyjna (tylko train) |
+| `04_przygotowanie` | braki, etykieta 0/1, logarytm, zapis danych do modeli |
+| `05_regresja_logistyczna` | założenia (VIF, liniowość logitu), model, ilorazy szans |
+| `06_grupowanie` | k-means bez etykiet |
+| `07_porownanie` | ocena obu modeli na zbiorze testowym |
+
+## Jak uruchomić
+
+```bash
+python -m venv venv
+source venv/Scripts/activate      # Windows, Git Bash
+pip install -r requirements.txt
 ```
-├── app/            # interfejs aplikacji webowej
-├── data/           # raw/ – pobrane, processed/ – przygotowane
-├── docs/           # pliki do strony GitHub Pages
-├── models/         # zapisane i wytrenowane modele
-├── notebooks/      # eksperymenty i rozwój modeli
-├── results/        # wyniki: figures/ – wykresy, metrics/ – tabele
-├── src/            # kod wspólny dla notebooków: dane, modele, trening, ewaluacja
-└── requirements.txt
-```
 
-## Jak uruchomić aplikację?  
-TODO
+Potem notebooki po kolei, od `01` do `07` (uruchamiane z folderu `notebooks/`).
+Notebook 01 pobiera ok. 2 GB danych do `data/raw/`.
 
-## Autorzy:
-[Tomasz Jarko](https://github.com/Tomson601)  
-[Dawid Kowalewski](https://github.com/Bichlep) 
+Podgląd strony: `zensical serve`.
+
+## Autorzy
+
+[Tomasz Jarko](https://github.com/Tomson601)
+[Dawid Kowalewski](https://github.com/Bichlep)

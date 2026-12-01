@@ -1,6 +1,6 @@
 [project]
 site_name = "Wykrywanie chorób roślin"
-site_description = "Porównanie klasycznych modeli uczenia nadzorowanego, sieci CNN i grupowania bez etykiet na zbiorze PlantVillage"
+site_description = "Regresja logistyczna i grupowanie bez etykiet na zdjęciach liści z PlantVillage"
 site_author = "Tomasz Jarko, Dawid Kowalewski"
 site_url = "https://tomson601.github.io/plant-disease-classification/"
 repo_url = "https://github.com/Tomson601/plant-disease-classification"
@@ -11,20 +11,13 @@ nav = [
   { "Ekstrakcja cech" = "cechy.md" },
   { "Analiza eksploracyjna" = "eda.md" },
   { "Przygotowanie danych" = "przygotowanie.md" },
-  { "Modele" = [
-    { "Regresja logistyczna" = "modele/regresja-logistyczna.md" },
-    { "Random Forest, SVM, kNN" = "modele/klasyczne.md" },
-    { "CNN" = "modele/cnn.md" },
-  ] },
+  { "Regresja logistyczna" = "regresja.md" },
   { "Grupowanie bez etykiet" = "grupowanie.md" },
-  { "Wyniki" = "wyniki.md" },
-  { "Interpretacja" = "interpretacja.md" },
-  { "Wnioski" = "wnioski.md" },
+  { "Porównanie i wnioski" = "wyniki.md" },
 ]
 
 [project.theme]
 features = [
-  "navigation.sections",
   "navigation.tracking",
   "toc.follow",
 ]

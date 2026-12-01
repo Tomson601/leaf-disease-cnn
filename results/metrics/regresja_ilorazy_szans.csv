@@ -1,0 +1,13 @@
+,wspolczynnik,iloraz_szans
+h_mean,-1.548,0.213
+s_std,-1.274,0.28
+v_mean,-0.838,0.433
+glcm_energy,-0.494,0.61
+glcm_contrast,0.065,1.068
+pct_dark,0.106,1.112
+pct_brown,0.536,1.71
+s_mean,0.685,1.985
+glcm_correlation,0.928,2.529
+pct_green,1.008,2.739
+pct_yellow,1.631,5.11
+h_std,1.729,5.637
